@@ -1,72 +1,82 @@
-**Question 1**
+# Question 1
 
-## What React does :
-
+## What React Actually Does
 The count only increases by **1**.
 
 ---
 
-## Why this happens (the misunderstanding)
+## Why This Happens (The Misunderstanding)
 
-### ❌ Incorrect mental model
-
+### ❌ Incorrect Mental Model
 > “Each `setCount` runs immediately and updates `count`.”
 
 ---
 
-## The Mental Model Issue
+### ✅ What’s Really Happening (React’s Mental Model)
 
-The example for Question 1 demonstrates a **classic React misunderstanding** about state updates being asynchronous and batched.  
-When you call `setCount(count + 1)` twice:
+The example demonstrates a **classic React misunderstanding** about state updates being **asynchronous and batched**.
 
-- Both calls use the **same stale `count` value** (0 on first click)
-- React batches these updates in the same render cycle
-- Result: both set `count` to **1**, do not incrementing sequentially to **2**
+When `setCount(count + 1)` is called twice:
+
+- Both calls read the **same stale `count` value** (0 on the first click)
+- React **batches** both updates within the same render cycle
+- Both updates resolve to setting `count` to **1**
+
+**Final result:** the count increases by **1**, not **2**.
 
 ---
 
-## Expected vs Actual
+## Expected vs Actual Behavior
 
-- **Expected**: Clicking **"Increment Twice"** would add 2 to the count
-- **Actual**: It only adds 1
-- **Misunderstanding**: Not understanding that state updates are asynchronous and that `count` is a **stale value captured in the closure**
+- **Expected**: Clicking **"Increment Twice"** should increase the count by **2**
+- **Actual**: The count increases by **1**
+- **Misunderstanding**: Failing to recognize that state updates are asynchronous and that `count` is a **render-scoped snapshot captured in a closure**
 
-**Question 2** _(comparison)_
+---
 
-# State Management: Comparative Analysis
+# Question 2 (Comparison)
 
-Here's the markdown table:
+## State Management: Comparative Analysis
 
-| Approach      | Strength               | Weakness                  |
-| ------------- | ---------------------- | ------------------------- |
-| Prop Drilling | Simple, explicit       | Poor scalability          |
-| Context       | Removes drilling       | Can cause over-rendering  |
-| useReducer    | Predictable & scalable | Slightly more boilerplate |
+| Approach        | Strength                         | Weakness                     |
+|-----------------|----------------------------------|------------------------------|
+| Prop Drilling   | Simple and explicit              | Poor scalability             |
+| Context         | Eliminates prop drilling         | Can cause unnecessary re-renders |
+| useReducer      | Predictable and scalable         | Slightly more boilerplate    |
+
+---
 
 ## Cognitive Complexity
 
--**Prop Drilling**: Low at small scale but increases rapidly as components grow.
--**context**: Medium — requires understanding providers and consumers
--**useReducer**: Higher upfront but clearer mental model for complex logic
+- **Prop Drilling**: Low at small scale, but increases rapidly as the component tree grows
+- **Context**: Medium — requires understanding providers and consumers
+- **useReducer**: Higher upfront cost, but offers a clearer mental model for complex logic
+
+---
 
 ## Ease of Change
 
-- **Prop Drilling**: Hard — changes require updating many component props
-- **context**: Easier — shared state accessible anywhere in the tree
--**useReducer** : Easiest — state transitions are centralized
+- **Prop Drilling**: Difficult — changes often require updating props across multiple components
+- **Context**: Easier — shared state can be accessed anywhere within the provider tree
+- **useReducer**: Easiest — state transitions are centralized and explicit
 
-  ## Risk of Bugs
+---
 
-  -**Prop Drilling** : High — easy to mis-wire props
-  -**context**: Medium — accidental re-renders possible
-  =**useReducer** : Low — explicit actions reduce unintended state changes
+## Risk of Bugs
+
+- **Prop Drilling**: High — easy to mis-wire or forget props
+- **Context**: Medium — risk of accidental over-rendering
+- **useReducer**: Low — explicit actions reduce unintended state mutations
+
+---
 
 ## Scalability Verdict
 
-Best scaling solution: **useReducer** for production application
+**Best scaling solution:** **useReducer** for production applications
 
-**Why:**
--Single source of truth,Predictable state transitions
--Centralized business logic
--Easier testing
--Extensible to Context + Reducer or external state libraries
+### Why?
+- Single source of truth
+- Predictable state transitions
+- Centralized business logic
+- Easier testing and debugging
+- Extensible to **Context + Reducer** or external state management libraries

@@ -8,6 +8,7 @@ export default function Counter() {
   };
   return (
     <div>
+      <h1>Question 1</h1>
       <h1>Count: {count}</h1>
       <button
         style={{
@@ -22,6 +23,7 @@ export default function Counter() {
       >
         Increment Twice
       </button>
+      <h1>==========================</h1>
     </div>
   );
 }

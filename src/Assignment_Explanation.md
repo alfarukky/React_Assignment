@@ -30,3 +30,23 @@ When you call `setCount(count + 1)` twice:
 - **Expected**: Clicking **"Increment Twice"** would add 2 to the count
 - **Actual**: It only adds 1
 - **Misunderstanding**: Not understanding that state updates are asynchronous and that `count` is a **stale value captured in the closure**
+
+**Question 2** _(comparison)_
+
+# State Management: Comparative Analysis
+
+Here's the markdown table:
+
+| Approach      | Strength         | Weakness         |
+| ------------- | ---------------- | ---------------- |
+| Prop Drilling | Simple, explicit | Poor scalability |
+| Context       |                  |                  |
+| useReducer    |                  |                  |
+
+## Change Resistance
+
+**Prop Drilling**: High friction -State must be passed through every level.
+
+## Performance Implications
+
+- **Prop Drilling**: Minimal re-renders, but scales poorly.

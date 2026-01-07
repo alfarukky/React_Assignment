@@ -1,0 +1,32 @@
+**Question 1**
+
+## What React does :
+
+The count only increases by **1**.
+
+---
+
+## Why this happens (the misunderstanding)
+
+### ❌ Incorrect mental model
+
+> “Each `setCount` runs immediately and updates `count`.”
+
+---
+
+## The Mental Model Issue
+
+The example for Question 1 demonstrates a **classic React misunderstanding** about state updates being asynchronous and batched.  
+When you call `setCount(count + 1)` twice:
+
+- Both calls use the **same stale `count` value** (0 on first click)
+- React batches these updates in the same render cycle
+- Result: both set `count` to **1**, do not incrementing sequentially to **2**
+
+---
+
+## Expected vs Actual
+
+- **Expected**: Clicking **"Increment Twice"** would add 2 to the count
+- **Actual**: It only adds 1
+- **Misunderstanding**: Not understanding that state updates are asynchronous and that `count` is a **stale value captured in the closure**

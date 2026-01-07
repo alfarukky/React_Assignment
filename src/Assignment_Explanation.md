@@ -37,23 +37,36 @@ When you call `setCount(count + 1)` twice:
 
 Here's the markdown table:
 
-| Approach      | Strength         | Weakness                 |
-| ------------- | ---------------- | ------------------------ |
-| Prop Drilling | Simple, explicit | Poor scalability         |
-| Context       | Removes drilling | Can cause over-rendering |
-| useReducer    |                  |                          |
+| Approach      | Strength               | Weakness                  |
+| ------------- | ---------------------- | ------------------------- |
+| Prop Drilling | Simple, explicit       | Poor scalability          |
+| Context       | Removes drilling       | Can cause over-rendering  |
+| useReducer    | Predictable & scalable | Slightly more boilerplate |
 
 ## Cognitive Complexity
 
 **Prop Drilling**: Low at small scale but increases rapidly as components grow.
 **context**: Medium — requires understanding providers and consumers
+**useReducer**: Higher upfront but clearer mental model for complex logic
 
 ## Ease of Change
 
 - **Prop Drilling**: Hard — changes require updating many component props
   **context**: Easier — shared state accessible anywhere in the tree
+  **useReducer** : Easiest — state transitions are centralized
 
   ## Risk of Bugs
 
   **Prop Drilling** : High — easy to mis-wire props
   **context**: Medium — accidental re-renders possible
+  **useReducer** : Low — explicit actions reduce unintended state changes
+
+## Scalability Verdict
+
+Best scaling solution: **useReducer** for production application
+
+**Why:**
+-Single source of truth,Predictable state transitions
+-Centralized business logic
+-Easier testing
+-Extensible to Context + Reducer or external state libraries

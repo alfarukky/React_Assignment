@@ -37,16 +37,23 @@ When you call `setCount(count + 1)` twice:
 
 Here's the markdown table:
 
-| Approach      | Strength         | Weakness         |
-| ------------- | ---------------- | ---------------- |
-| Prop Drilling | Simple, explicit | Poor scalability |
-| Context       |                  |                  |
-| useReducer    |                  |                  |
+| Approach      | Strength         | Weakness                 |
+| ------------- | ---------------- | ------------------------ |
+| Prop Drilling | Simple, explicit | Poor scalability         |
+| Context       | Removes drilling | Can cause over-rendering |
+| useReducer    |                  |                          |
 
-## Change Resistance
+## Cognitive Complexity
 
-**Prop Drilling**: High friction -State must be passed through every level.
+**Prop Drilling**: Low at small scale but increases rapidly as components grow.
+**context**: Medium — requires understanding providers and consumers
 
-## Performance Implications
+## Ease of Change
 
-- **Prop Drilling**: Minimal re-renders, but scales poorly.
+- **Prop Drilling**: Hard — changes require updating many component props
+  **context**: Easier — shared state accessible anywhere in the tree
+
+  ## Risk of Bugs
+
+  **Prop Drilling** : High — easy to mis-wire props
+  **context**: Medium — accidental re-renders possible

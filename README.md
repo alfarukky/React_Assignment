@@ -1,18 +1,72 @@
-# React + Vite
+**Question 1**
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## What React does :
 
-Currently, two official plugins are available:
+The count only increases by **1**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Why this happens (the misunderstanding)
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+### ❌ Incorrect mental model
 
-Note: This will impact Vite dev & build performances.
+> “Each `setCount` runs immediately and updates `count`.”
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## The Mental Model Issue
+
+The example for Question 1 demonstrates a **classic React misunderstanding** about state updates being asynchronous and batched.  
+When you call `setCount(count + 1)` twice:
+
+- Both calls use the **same stale `count` value** (0 on first click)
+- React batches these updates in the same render cycle
+- Result: both set `count` to **1**, do not incrementing sequentially to **2**
+
+---
+
+## Expected vs Actual
+
+- **Expected**: Clicking **"Increment Twice"** would add 2 to the count
+- **Actual**: It only adds 1
+- **Misunderstanding**: Not understanding that state updates are asynchronous and that `count` is a **stale value captured in the closure**
+
+**Question 2** _(comparison)_
+
+# State Management: Comparative Analysis
+
+Here's the markdown table:
+
+| Approach      | Strength               | Weakness                  |
+| ------------- | ---------------------- | ------------------------- |
+| Prop Drilling | Simple, explicit       | Poor scalability          |
+| Context       | Removes drilling       | Can cause over-rendering  |
+| useReducer    | Predictable & scalable | Slightly more boilerplate |
+
+## Cognitive Complexity
+
+**Prop Drilling**: Low at small scale but increases rapidly as components grow.
+**context**: Medium — requires understanding providers and consumers
+**useReducer**: Higher upfront but clearer mental model for complex logic
+
+## Ease of Change
+
+- **Prop Drilling**: Hard — changes require updating many component props
+  **context**: Easier — shared state accessible anywhere in the tree
+  **useReducer** : Easiest — state transitions are centralized
+
+  ## Risk of Bugs
+
+  **Prop Drilling** : High — easy to mis-wire props
+  **context**: Medium — accidental re-renders possible
+  **useReducer** : Low — explicit actions reduce unintended state changes
+
+## Scalability Verdict
+
+Best scaling solution: **useReducer** for production application
+
+**Why:**
+-Single source of truth,Predictable state transitions
+-Centralized business logic
+-Easier testing
+-Extensible to Context + Reducer or external state libraries

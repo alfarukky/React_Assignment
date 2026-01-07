@@ -45,21 +45,21 @@ Here's the markdown table:
 
 ## Cognitive Complexity
 
-**Prop Drilling**: Low at small scale but increases rapidly as components grow.
-**context**: Medium — requires understanding providers and consumers
-**useReducer**: Higher upfront but clearer mental model for complex logic
+-**Prop Drilling**: Low at small scale but increases rapidly as components grow.
+-**context**: Medium — requires understanding providers and consumers
+-**useReducer**: Higher upfront but clearer mental model for complex logic
 
 ## Ease of Change
 
 - **Prop Drilling**: Hard — changes require updating many component props
-  **context**: Easier — shared state accessible anywhere in the tree
-  **useReducer** : Easiest — state transitions are centralized
+- **context**: Easier — shared state accessible anywhere in the tree
+-**useReducer** : Easiest — state transitions are centralized
 
   ## Risk of Bugs
 
-  **Prop Drilling** : High — easy to mis-wire props
-  **context**: Medium — accidental re-renders possible
-  **useReducer** : Low — explicit actions reduce unintended state changes
+  -**Prop Drilling** : High — easy to mis-wire props
+  -**context**: Medium — accidental re-renders possible
+  =**useReducer** : Low — explicit actions reduce unintended state changes
 
 ## Scalability Verdict
 
